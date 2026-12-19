@@ -42,6 +42,9 @@ def http_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         database_schema=None,
         include_preferences=True,
         timezone="UTC",
+        # These tests derive dates from the UTC calendar, so keep the
+        # operational day boundary aligned with UTC midnight.
+        day_starts_at="00:00",
         language="en",
     )
     clear_config_cache()
