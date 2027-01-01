@@ -8,7 +8,6 @@ This repository ships the `lifeos-cli` distribution and the `lifeos` command-lin
 
 - Read [README.md](README.md) for project scope and local development commands.
 - Read [SECURITY.md](SECURITY.md) before changing publishing, credentials, or dependency handling.
-- Read [AGENTS.md](AGENTS.md) if you are contributing through an automated coding workflow.
 
 ## Development Setup
 
@@ -91,6 +90,8 @@ Static-analysis governance:
 - Web API response contracts stay covered end to end: any change under `src/lifeos_web/response_schemas/` must be accompanied by an update to `tests/test_web_api_http.py` so the affected response models are exercised through a real HTTP round trip. `scripts/check_web_response_tests.py` enforces this inside `bash ./scripts/doctor.sh`.
 - Keep Python compatibility declarations, CI matrices, and packaging metadata consistent with each other.
 - Treat release and trusted publishing changes as security-sensitive infrastructure work.
+- Keep release-related changes aligned across [pyproject.toml](pyproject.toml), [.github/workflows/validate.yml](.github/workflows/validate.yml), and [.github/workflows/publish.yml](.github/workflows/publish.yml).
+- Do not weaken checks that protect trusted publishing, locked dependency resolution, or tag/version consistency without explicit justification.
 
 ## Git and PR Workflow
 
